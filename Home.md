@@ -196,3 +196,68 @@ Density2 [no loops allowed] = 1.00000000
 Average Degree = 1483.00000000
 ```
 > 1484 актора 
+
+### 12. Сохранила двумодальную сеть Actor-Like
+### 13. Transform obtained network
+>Delete loops
+>Make network symmetric:
+>Network - Transform - Arcs -> Edges - Bdirected only [MIN]
+
+```
+Removing loops
+==============================================================================
+ Working...
+ 100.00% finished.
+ Time spent:  0:00:00
+
+==============================================================================
+Converting bidirectional Arcs to Edges
+==============================================================================
+ Working...
+ 100.00% finished.
+ Time spent:  0:00:00
+
+==============================================================================
+Info on 2-Mode Network 4. Bidirected Arcs to Edges (MIN) of N1 (1490)
+==============================================================================
+Number of vertices (n): 1490
+----------------------------------------------------------
+                                       Arcs          Edges
+----------------------------------------------------------
+Number of lines with value=1              0            689
+Number of lines with value#1              0           3329
+----------------------------------------------------------
+Total number of lines                     0           4018
+----------------------------------------------------------
+Number of loops                           0              0
+Number of multiple lines                  0              0
+----------------------------------------------------------
+
+2-Mode Network: Rows=1484, Cols=6
+Density [2-Mode] = 0.45125786
+Average Degree = 5.39328859
+```
+### 14. Из двумодальной в одномодальную : 
+>Network - 2-mode network - 2-Mode to 1-Mode - Rows
+
+```
+5. Network from ROWS in affiliation network N4 (1484)
+==============================================================================
+Number of vertices (n): 1484
+----------------------------------------------------------
+                                       Arcs          Edges
+----------------------------------------------------------
+Number of lines with value=1              0            120
+Number of lines with value#1              0        1100266
+----------------------------------------------------------
+Total number of lines                     0        1100386
+----------------------------------------------------------
+Number of loops                           0              0
+Number of multiple lines                  0              0
+----------------------------------------------------------
+
+Density1 [loops allowed]    = 0.99932615
+Density2 [no loops allowed] = 1.00000000
+Average Degree = 1483.00000000
+```
+### 15. Сохранить одномодальную сеть - AA1-emo
