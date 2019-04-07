@@ -1,52 +1,56 @@
 # Preliminary data analysis 
 
 ### 1. Преобразование переменных в R
+```
+getwd()
+setwd("/Users/Admin/Desktop/Ucheba/HSE/socpoh")
+.libPaths("C:/Users/Admin/Desktop/Ucheba/HSE/R/library")
 
-`getwd()` 
-`setwd("/Users/Admin/Desktop/Ucheba/HSE/socpoh")` 
-`.libPaths("C:/Users/Admin/Desktop/Ucheba/HSE/R/library")`
+load the data
+post_comm<-read.csv('Post-comment.csv',sep=';', header=TRUE)
 
-`load the data`
-`post_comm<-read.csv('Post-comment.csv',sep=';', header=TRUE)`
+library("bigmemory")
+library("foreign")
+library("car")
 
-`library("bigmemory")`
-`library("foreign")`
-`library("car")`
+summary(post_comm)
 
-`summary(post_comm)`
+head(post_comm)
+post_comm$Text <- NULL
+head(post_comm)
 
-`head(post_comm)`
-`post_comm$Text <- NULL`
-`head(post_comm)`
+post_comm$Post.ID<-as.character(post_comm$Post.ID)
+typeof(post_comm$Post.ID)
+post_comm$Initial.Post.comment.ID<-as.character(post_comm$Initial.Post.comment.ID)
 
-`post_comm$Post.ID<-as.character(post_comm$Post.ID)`
-`typeof(post_comm$Post.ID)`
+post_comm$Initial.Post.comment.ID<-as.character(post_comm$Initial.Post.comment.ID)
+typeof(post_comm$Initial.Post.comment.ID)
 
-`post_comm$Initial.Post.comment.ID<-as.character(post_comm$Initial.Post.comment.ID)`
-
-`post_comm$Initial.Post.comment.ID<-as.character(post_comm$Initial.Post.comment.ID)`
-`typeof(post_comm$Initial.Post.comment.ID)`
-
-`post_comm$Date..time<-as.character(post_comm$Date..time)`
+post_comm$Date..time<-as.character(post_comm$Date..time)
 `typeof(post_comm$Date..time)`
 
 `post_comm$Author.name<-as.character(post_comm$Author.name)`
-`typeof(post_comm$Author.name)`
+typeof(post_comm$Author.name)
 
-`post_comm$Author.ID<-as.character(post_comm$Author.ID)`
-`typeof(post_comm$Author.ID)`
+post_comm$Author.ID<-as.character(post_comm$Author.ID)
+typeof(post_comm$Author.ID)
 
-`write.table(post_comm, file = "post_comm1.txt", sep = "\t",`
-`row.names = TRUE, col.names = TRUE)`
-
- ### 2. в файле текстовом замена кавычек " на ;
-### 3. Сохранить файл как .net + кавычки " " - в начале и в концу
+write.table(post_comm, file = "post_comm1.txt", sep = "\t",
+row.names = TRUE, col.names = TRUE)
+```
+ ### 2. в файле текстовом 
+> замена кавычек " на ;
+### 3. Сохранить файл как 
+>.net + кавычки " " - в начале и в концу
 ### 4. Открыть файлы в Text to Pajek :
-`separator - semicolon; line from the top to ignore : 1;`
-`1 column - 2 column`
-`Post-Author, Post- Reaction`
-### 5. Открыть в Pajek - Network - файл post-actor1.net
+``` separator - semicolon; line from the top to ignore : 1;
+ 1 column - 2 column
+ Post-Author, Post- Reaction
+```
+### 5. Открыть в Pajek 
+> Network - файл post-actor1.net
 ### 6. show info
+``` 
 Info on 2-Mode Network 1. C:\Users\Admin\Desktop\Ucheba\HSE\socpoh\post_actor1.net [2-Mode] (14339)
 ==============================================================================
 Number of vertices (n): 14339
@@ -62,9 +66,10 @@ Number of multiple lines                  0              0
 2-Mode Network: Rows=12855, Cols=1484
 Density [2-Mode] = 0.00230599
 Average Degree = 6.13585327
-
-### Значит 14339 авторов и 43991 постов
+``` 
+> Значит 14339 авторов и 43991 постов
 ### 7. Transpose:
+```
 Network - 2-mode network - Transpose 2 mode
 
 2-Mode Network Transpose
@@ -87,10 +92,10 @@ Number of multiple lines                  0              0
 2-Mode Network: Rows=1484, Cols=12855
 Density [2-Mode] = 0.00230599
 Average Degree = 6.13585327
-
-### Ничего не поменялось
+```
+> Ничего не поменялось
 ### 8. Открыть post-like1.net
-
+```
 Info on 2-Mode Network 3. C:\Users\Admin\Desktop\Ucheba\HSE\socpoh\post_like1.net [2-Mode] (12861)
 ==============================================================================
 Number of vertices (n): 12861
@@ -106,11 +111,11 @@ Number of multiple lines                  0          30757
 2-Mode Network: Rows=12855, Cols=6
 Density [2-Mode] = 0.57034876
 Average Degree = 6.84099215
-### Значит 12861 эмоций и 43991 постов
-
+> Значит 12861 эмоций и 43991 постов
+```
 ### 9. Transpose again:
-Network - 2-mode network - Transpose 2 mode
-
+> Network - 2-mode network - Transpose 2 mode
+```
 Info on 2-Mode Network 5. Transpose of N3 [2-Mode] (12861)
 ==============================================================================
 Number of vertices (n): 12861
@@ -126,17 +131,18 @@ Number of multiple lines                  0          30757
 2-Mode Network: Rows=6, Cols=12855
 Density [2-Mode] = 0.57034876
 Average Degree = 6.84099215
-
-### Ничего не поменялось
+```
+> Ничего не поменялось
 
 ### 10. А потом не получилось сделать мультипликейшн
-Networks - Multiply Networks
+> Networks - Multiply Networks
 
-### 10. Получилось если сделать мультипликейшн из первой транспонированной и второй оригинальной
-получается было Post-Actor -> transpose Actor-Post
-Залила Post-Like
-Мультиплай Actor-Post * Post-Like = Actor - Like
-
+### 10. Получилось 
+>если сделать мультипликейшн из первой транспонированной и второй оригинальной
+> получается было Post-Actor -> transpose Actor-Post
+>Залила Post-Like
+>Мультиплай Actor-Post * Post-Like = Actor - Like
+```
 ==============================================================================
 Multiplying networks
 ==============================================================================
@@ -166,9 +172,10 @@ Number of multiple lines                  0              0
 2-Mode Network: Rows=1484, Cols=6
 Density [2-Mode] = 0.45125786
 Average Degree = 5.39328859
-
-### 11. Network -> 2-mode network to 1 -mode -> Rows
-
+```
+### 11. В одномодальную сеть
+> Network -> 2-mode network to 1 -mode -> Rows
+```
 6. Network from ROWS in affiliation network N5 (1484)
 ==============================================================================
 Number of vertices (n): 1484
@@ -187,30 +194,5 @@ Number of multiple lines                  0              0
 Density1 [loops allowed]    = 0.99932615
 Density2 [no loops allowed] = 1.00000000
 Average Degree = 1483.00000000
-
-### 1484 актора 
-
-### 12. Network -> 2-mode network to 1 -mode -> Colums
-
-
-Network from COLS in affiliation network N5 (6)
-==============================================================================
-Number of vertices (n): 6
-----------------------------------------------------------
-                                       Arcs          Edges
-----------------------------------------------------------
-Number of lines with value=1              0              0
-Number of lines with value#1              0             15
-----------------------------------------------------------
-Total number of lines                     0             15
-----------------------------------------------------------
-Number of loops                           0              0
-Number of multiple lines                  0              0
-----------------------------------------------------------
-
-Density1 [loops allowed]    = 0.83333333
-Density2 [no loops allowed] = 1.00000000
-Average Degree = 5.00000000
-
-### 6 эмоций
-
+```
+> 1484 актора 
