@@ -30,10 +30,10 @@ row.names = TRUE, col.names = TRUE)
 ### 2. В файле текстовом
 > замена кавычек &quot; на ;
 ### 3. Сохранить файл как
->.net + кавычки &quot; &quot; - в начале и в конце
+>.net + кавычки &quot; &quot; - в начале и в конце.
 ### 4. Открыть файлы в Text to Pajek :
->Выбрать separator semicolon
->Line to ignore: 1
->В 1 column указать - Post/comment; во 2 column - Author
->Получается двумодальная сеть - Post-Author
->Повторить для получения сети Post- Reaction
+>Выбрать separator semicolon.
+>Line to ignore: 1.
+>В 1 column указать - Post/comment; во 2 column - Author.
+>Получается двумодальная сеть - Post-Author.
+>Повторить для получения сети Post- Reaction.
