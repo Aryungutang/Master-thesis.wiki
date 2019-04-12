@@ -1,36 +1,74 @@
 ### 1. Преобразование переменных в R
 ```
 getwd()
-setwd(&quot;/Users/Admin/Desktop/Ucheba/HSE/socpoh&quot;)
-.libPaths(&quot;C:/Users/Admin/Desktop/Ucheba/HSE/R/library&quot;)
-load the data
-post_comm&lt;-read.csv(&#39;Post-comment.csv&#39;,sep=&#39;;&#39;, header=TRUE)
-library(&quot;bigmemory&quot;)
-library(&quot;foreign&quot;)
-library(&quot;car&quot;)
-summary(post_comm)
-head(post_comm)
-post_comm$Text &lt;- NULL
-head(post_comm)
-post_comm$Post.ID&lt;-as.character(post_comm$Post.ID)
-typeof(post_comm$Post.ID)
-post_comm$Initial.Post.comment.ID&lt;-as.character(post_comm$Initial.Post.comment.ID)
-post_comm$Initial.Post.comment.ID&lt;-as.character(post_comm$Initial.Post.comment.ID)
-typeof(post_comm$Initial.Post.comment.ID)
-post_comm$Date..time&lt;-as.character(post_comm$Date..time)
-`typeof(post_comm$Date..time)`
-`post_comm$Author.name&lt;-as.character(post_comm$Author.name)`
-typeof(post_comm$Author.name)
-post_comm$Author.ID&lt;-as.character(post_comm$Author.ID)
-typeof(post_comm$Author.ID)
-write.table(post_comm, file = &quot;post_comm1.txt&quot;, sep = &quot;\t&quot;,
-row.names = TRUE, col.names = TRUE)
+setwd("/Users/Admin/Desktop/Ucheba/HSE/socpoh")
+
+.libPaths("C:/Users/Admin/Desktop/Ucheba/HSE/R/library") 
+
+###load the data
+
+data11<-read.xlsx('2011_sep.xlsx',colNames = TRUE)
+
+library("bigmemory")
+library("foreign")
+library("car")
+install.packages("openxlsx")
+library("openxlsx")
+
+summary(data11)
+
+head(data11)
+data11$Text <- NULL
+head(data11)
+data11$`Link.to.resource.(if.any)` <- NULL
+
+data11$`Date,.time`<-as.character(data11$`Date,.time`)
+typeof(data11$`Date,.time`)
+
+data11$`Post.(1)./.comment.to.post.(2)./.comment.to.comment.(3)` <-as.character(data11$`Post.(1)./.comment.to.post.(2)./.comment.to.comment.(3)`)
+typeof(data11$`Post.(1)./.comment.to.post.(2)./.comment.to.comment.(3)`)
+
+data11$Post.ID <-as.character(data11$Post.ID)
+typeof(data11$Post.ID)
+
+data11$`Initial.Post|comment.ID` <-as.character(data11$`Initial.Post|comment.ID`)
+typeof(data11$`Initial.Post|comment.ID`)
+
+data11$Author.name<-as.character(data11$Author.name)
+typeof(data11$Author.name)
+
+data11$Author.ID<-as.character(data11$Author.ID)
+typeof(data11$Author.ID)
+
+
+write.table(data11, file = "3data11.txt", sep = "\t",
+            row.names = TRUE, col.names = TRUE)
+
+data11$N <-NULL
+data11$`Date,.time` <-NULL
+data11$`Post.(1)./.comment.to.post.(2)./.comment.to.comment.(3)` <-NULL
+data11$`Initial.Post|comment.ID` <-NULL
+data11$Author.ID <-NULL
+data11$Like.N <-NULL
+data11$Love.N <-NULL
+data11$Wow.N <-NULL
+data11$Haha.N <-NULL
+data11$Sad.N <-NULL
+data11$Angry.N <-NULL
+data11$Thankful.N <-NULL
+data11$Comments.N<-NULL
+
+head(data11)
+
+write.table(data11, file = "PAdata11.txt", sep = "\t",
+            row.names = TRUE, col.names = TRUE)
+
 ```
->Получаю текстовый файл с таблицей
+>Получаю текстовый файл с таблицей 2-mode!!!!
 ### 2. В файле текстовом
-> замена кавычек &quot; на ;
+> замена кавычек " на ;
 ### 3. Сохранить файл как
->.net + кавычки &quot; &quot; - в начале и в конце.
+>.net + кавычки "_" - в начале и в конце.
 ### 4. Открыть файлы в Text to Pajek :
 ![](img width="586" alt="txt2p" src="https://user-images.githubusercontent.com/47077350/55718724-14b12200-5a05-11e9-8f93-52b11fbf4892.png")
 >Выбрать separator semicolon.
