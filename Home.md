@@ -1,5 +1,4 @@
 ## Preliminary data analysis 
-  * [[Data preparation|Preparation]]
   * [[Post-comment analysis|PA*AC]]
   * [[Post-reaction analysis|PA*AR]] 
 
