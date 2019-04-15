@@ -17,3 +17,6 @@
 >(PA)T * PC = AP * PC = AC 
 >AC * (AC)T = AC * CA = AA(com)
 
+### 4. Save the network
+>Delete loops
+* Network > Create new network > Transform > Remove > Loops
