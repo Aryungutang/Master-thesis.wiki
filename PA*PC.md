@@ -1,4 +1,5 @@
 ### 1. Txt to pajek preparation
->adding the allow empty cells
+>allow loops and empty cells
+>1 line from the top to ignore
 
 ### 2. 
