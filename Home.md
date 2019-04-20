@@ -2,7 +2,8 @@
   * [[Post-comment analysis|PA*AC]]
   * [[Post-reaction analysis|PA*AR]] 
 
-## Static data analysis
+## Blockmodeling
+  * [[Google Cloud Platform|Compute Engine]]
   * [[Blockmodeling:Post-comment analysis|PA*AC]]
   * [[Blockmodeling:Post-reaction analysis|PA*AR]] 
 
