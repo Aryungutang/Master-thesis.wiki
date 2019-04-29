@@ -75,14 +75,15 @@ write.table(data12, file = "PCommdata12.txt", sep = "\t",
 * Выбрать separator semicolon.
 * Line to ignore: 1.
 * В 1 column указать - Post/comment; во 2 column - Author.
-* Получается двумодальная сеть - Post-Author.
-* Повторить для получения сети Post- Reaction.
+* Получается двумодальная сеть - Post-Author.   
 
 ### 6. Post-comment network
 >In text to pajek
-* Allow loops
-* Allow empty cells
+* 1-mode network
+* directed
+* allow empty cells
 * 1 line from the top to ignore
+
 
 ### 7. Post-author network
 >In text to pajek
@@ -91,12 +92,11 @@ write.table(data12, file = "PCommdata12.txt", sep = "\t",
 
 ### 8.Open pajek
 1. Транспонирование сети Post – Author (РА), получается  Author – Post (AP)
-2. Умножение сети Author – Post (AP) на сеть Post – Comment (PA), получается двумодальная сеть Author – Comment (AC)
-3. Транспонирование сети Author – Comment (AC), получается Comment – Author (AC) Comment – Author (AC)
-4. Умножение сети Author – Comment (AC) на транспонированную сеть Comment – Author (CА).
->(PA)T * PC = AP * PC = AC 
->AC * (AC)T = AC * CA = AA(com)
+2. Одномодальная сеть комментов и постов: посмотреть номер UNKNOWN =2, remove vertices (2), получается 35305 (как и должно быть)
+3. Добавление к 1-mode сети Post – Comment (PA) еще mode, получается двумодальная сеть Post – Comment (PC) 68610
+4. Умножение сети Author – Post (AP) на двумодальную сеть Post – Comment (PA), получается Author-Post (AP) 
+4. Умножение сети Author – Post (AC) на транспонированную сеть Post – Author (CА), получаем одномодальную сеть 818
+>(PA)T * PP = AP * PP = AP 
+>AP * (AP)T = AP * PA = AA(post-com)
 
 ### 9. Save the network
->Delete loops
-* Network > Create new network > Transform > Remove > Loops
