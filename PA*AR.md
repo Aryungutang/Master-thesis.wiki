@@ -18,6 +18,15 @@
 * 1;0)
 * Сохранить как значения в новый файл excel
 
+### 3. Сеть Автор-Актор
+* На одном листе акторы-посты и посты-авторы
+>==ВПР(A2;F:G;2;0)
+* Искомое значение - 1 значение в постах вместе с авторами
+* Таблица - посты-акторы рядом
+* 2;0) , нас интересуют имена, поэтому 2
+* Сохранить как значения в новый файл excel
+
+
 ### R part 
 >Для создания текстового файла
 ```
@@ -52,15 +61,7 @@ write.table(emo12, file = "Emo12.txt", sep = "\t",
 * Выбрать separator semicolon.
 * Line to ignore: 1.
 * Allow loops.
-* В 1 column указать - Post ID; во 2 column - Author name//  Post ID - Actor name.
+* В 1 column указать - Actors Name; во 2 column - Author name
+* 1-mode network: directed (Arcs)
 
-### 5.Open pajek
-1. Транспонирование сети Post – Author (РАu), получается  Author – Post (AuP)
-2. Умножение сети Author – Post (AuP) на сеть Post – Actor (PAc), получается двумодальная сеть Author – Actor (AuAc)
-3. Транспонирование сети Author – Actor (AuAc), получается Actor – Author (AcAu)
-4. Умножение сети Actor – Author (AcАu) на сеть Author – Actor (AuAc)).
-> (PAc)T * PAu = AcP *PAu = AcAu = AA(like)
-
-### 6. Save the network
->Delete loops
-* Network > Create new network > Transform > Remove > Loops
+### 5. Открыть файл в  Pajek 
