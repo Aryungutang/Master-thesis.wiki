@@ -6,6 +6,13 @@
 * 4.=12*(год-2011)+месяц - получаем данные по периоду. Начинается с октября 10 месяца.
 * 5.В новый лист копируем переменные: Date new, Post ID, Author name. Сохраняем в текстовом формате (сохранить как - название.txt)
 
+### Создание файла в формате .paj
+* 1.Txt to pajek. 
+* 2.Post-comment network.
+* Separator- semicolon, 1st column - post ID, 2nd column - initial post, line values - Date, Line to ignore - 1, 1-mode network - directed, allow empty cells, allow loops.
+* 3.Post-author network. 
+* Separator- semicolon, 1st column - post ID, 2nd column - author name, line values - Date, Line to ignore - 1, 2-mode network, allow loops.
+
 ### Подготовка данных в текстовом формате
 > Важно! убедиться что Configure - Block select mode включен!
 * 1.От *Edges: Search - Replace - Find (space), Replace with [ (space, bracket, space). Выделяем с шифтом и мышкой от *Edges до конца перед числом периода захватив один space!
