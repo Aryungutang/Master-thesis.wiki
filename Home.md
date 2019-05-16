@@ -3,10 +3,10 @@
   * [[Post-reaction analysis|PA*AR]] 
   * [[Combined network|C&R]] 
 
-## Blockmodeling
+## Community detection
   * [[Google Cloud Platform|Compute Engine]]
-  * [[Blockmodeling:Post-comment analysis|PA*AC]]
-  * [[Blockmodeling:Post-reaction analysis|PA*AR]] 
+  * [[Strong components:Post-comment analysis|Comm]]
+  * [[Strong components:Post-reaction analysis|React]] 
 
 ## Dynamic data analysis 
   * [[Data preparation|Preparation]]
