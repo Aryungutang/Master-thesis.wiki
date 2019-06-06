@@ -1,6 +1,7 @@
-* Setting directory    
-At first we tried to download the files Nets.py and TQ.py and work with them, 
-but then we had problems with it, we downloaded the d3.v3.min.js and barData.js to Charts folder. Then we simply took all the files in Nets directory from Dasa and used them. 
+* Setting directory   
+ 
+At first we tried to download the files Nets.py and TQ.py and work with them, but then we had problems with "from TQ import *". We downloaded the d3.v3.min.js and barData.js to Charts folder. We changed the extension of TQchart from "html" to "htm" (as Dasa did).   
+It all did not help. Then we simply took all the files in Nets directory from Dasa and used them. 
 ```
 >>> gdir = "C:/py"
 >>> wdir = "C:/Users/Admin/Desktop/DISSER/temp"
@@ -57,7 +58,7 @@ NameError: name 'names' is not defined
 >>> AA._links[(ai['Victor Korb'],ai['Igor Zadorin'])][4]['tq']
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
-KeyError: (198, 57)
+KeyError: (198, 57) #57 is the number of Igor Zadorin, 198 is for Victor Korb   
 >>> AA._links[(ai[198],ai[57])][4]['tq']
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
