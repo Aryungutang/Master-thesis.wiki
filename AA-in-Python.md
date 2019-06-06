@@ -59,6 +59,7 @@ NameError: name 'names' is not defined
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
 KeyError: (198, 57) #57 is the number of Igor Zadorin, 198 is for Victor Korb   
+
 >>> AA._links[(ai[198],ai[57])][4]['tq']
 Traceback (most recent call last):
   File "<stdin>", line 1, in <module>
