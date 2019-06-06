@@ -1,4 +1,6 @@
-* Setting directory 
+* Setting directory    
+At first we tried to download the files Nets.py and TQ.py and work with them, 
+but then we had problems with it, we downloaded the d3.v3.min.js and barData.js to Charts folder. Then we simply took all the files in Nets directory from Dasa and used them. 
 ```
 >>> gdir = "C:/py"
 >>> wdir = "C:/Users/Admin/Desktop/DISSER/temp"
