@@ -10,6 +10,8 @@
 
 ## Dynamic data analysis 
   * [[Data preparation|Preparation]]
+  * [[Temporal network: post and author|PA in Python]]
+  * [[Temporal network: reactor and author|AA in Python]]
   * [[Post-comment analysis|PA*AC]]
   * [[Post-reaction analysis|PA*AR]] 
 
