@@ -1,9 +1,9 @@
 ### Working in Python
 >PA: Post- Author (2 mode network)
 
-* 1.Create the folder in C disk (C:/py)
-* 2.Copy there the data from Daria (Nets, TQ, coloring, IndexMinPQ, search, testAdd) 
-* 3. Open Python, create the path direction to created folder
+* Create the folder in C disk (C:/py)
+* Copy there the data from Daria (Nets, TQ, coloring, IndexMinPQ, search, testAdd) 
+* Open Python, create the path direction to created folder
 ```
 >>> gdir = 'C:/py'
 >>> import sys, os, datetime
