@@ -15,6 +15,9 @@
   * [[Post-comment analysis|PA*AC]]
   * [[Post-reaction analysis|PA*AR]] 
 
+## Blockmodeling
+* [[Reaction network 4 periods |Blockmodeling in Pajek]]
+
 ## Text network analysis 
   * [[Preparation|Programms]]
   * [[Codes for text analysis in python|Python]]
