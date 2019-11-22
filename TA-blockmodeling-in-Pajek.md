@@ -11,4 +11,9 @@
 * Network - 2-Mode Network - 2-Mode to 1-Mode - COLS
 
 ### 5. Indirect blockmodeling of 1-mode network
-### 6. Save partition
+### 6. Partition with clusters 
+* Partition - Make clusters - Vertices from selected clusters
+### 7. Subnetworks 2-mode
+> Network = TA, Cluster = 1(from 1-mode network)
+* Operations - Network + CLuster - Extract Subnetwork
+### 8. Save networks
