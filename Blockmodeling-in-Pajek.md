@@ -35,3 +35,18 @@
 ### 11. Saving the matrix with clusters
 * File - Network - Export as Matrix to - EPS - Using Permutation + Partition
 
+## Direct blockmodeling
+### 1. Open .net file win Pajek
+### 2. Blockmodeling
+* Network - Create partition - Blockmodeling - Random Start
+>Optimaze partition - if you already have some partition
+### 3. Blockmodeling window
+* Structural equivalence in order to check indirect approach, Regular equivalence and User Defined
+>Number of repetition - 1000 is better
+>Number of possible blocks - depends on a equivalence and previous knowledge
+### 4. Draw network
+* Draw - Network + Partition
+### 5. Save matrix
+* Save matrix if you want
+
+
