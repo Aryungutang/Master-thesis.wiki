@@ -16,8 +16,10 @@
   * [[Post-reaction analysis|PA*AR]] 
 
 ## Blockmodeling
+* [[Reducing network|1 st period reducing]]
 * [[Reaction network 4 periods |Indirect blockmodeling in Pajek]]
 * [[Topic- Author network 4 periods |Indirect blockmodeling in Pajek]]
+
 
 ## Text network analysis 
   * [[Preparation|Programms]]
