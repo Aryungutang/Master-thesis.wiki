@@ -9,7 +9,8 @@ Network – Create new network – Transform – Remove- Multiple lines (SUM)/ L
 ```
 Network - Create Vector - Generalized core - Sum - All
 Vector - Info - Look at the distribution of line weights
-##choose the threshold so that it the number of nodes will be manageable; we selected 45 in the 1 period 
+##choose the threshold so that it the number of nodes will be manageable;
+## we selected 45 in the 1 period 
 Vector - Make partition - By intervals - Selected threshold 
 Operations - Network + Partition - Extract
 ```
