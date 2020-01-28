@@ -73,7 +73,7 @@ Remove loops and multiple lines.
 At first we looked at the whole network. We thought that the reduction is needed.       
 
 ## How to reduce:     
-0) Make blockmodeling (indirect) - take several groups (cores) to explore. 
+0) Make blockmodeling (indirect) - take several groups (cores) to explore.     
 But: this approachof reduction is not good, as we do not take into account the nodes from other clusters which can be strongly connected.     
 1) Preserve the links with large weights: cores approach, OR       
 2) Number of neighbours: **ps-cores** - the criterion is the sum of the weights (we choose this)     
@@ -140,3 +140,4 @@ Then:
 Hierarchy – Make Partition 
 Hierarchy – Make Permutation 
 ```
+Then we can save obtain networks (central, according to ps-cores) as matrixes and make the analysis in R (Marjan’s code) – we would not take into consideration those who was not included to the main clusters.  
