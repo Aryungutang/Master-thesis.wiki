@@ -89,7 +89,7 @@ Operations - Network + Partition - Extract
 We got the network of 79 nodes, need to **normalize**: 
 
 ### Normalization:    
-**1st approach**
+**1st approach**     
 ```
 Network: Create new network - Transform - Line values - Normalize - Sum (this is important when we have the raw data – values on the line weights)
 ``` 
@@ -105,20 +105,20 @@ Hierarchy - Make partition
 File - Network - Export as Matrics - Using Partition + Permutation 
 ```
 
-**2nd approach**
+**2nd approach**     
 OR we can **binarize** the network to have better pictures:
 ``` 
 Set all line values to 1 
 ```
 Count dissimilarity (d5) and do the same 
 
-**3rd approach**
+**3rd approach**     
 OR **recode** the line values to other (1 - 2 - 3) according to line values distribution (1-10 = 1, 11 – 50 = 2, etc.)     
 And then count dissimilarity
     
-**4th approach**
+**4th approach**     
 OR **logarithms** - make a rounding - to corresponding values (it will give 3 - 4 values)
-**We used this 4th approach: **
+**We used this 4th approach**
 Network (79 nodes): 
 ```
 transform - line values - ln + transform - line values - add constant (1) 
