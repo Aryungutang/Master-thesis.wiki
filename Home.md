@@ -10,8 +10,8 @@
 
 ## Temporal data analysis 
   * [[Data preparation|Temp_DataPrep]]
-  * [[Temporal network: post and author|PA in Python]]
-  * [[Temporal network: reactor and author|AA in Python]]
+  * [[Temporal network: post and author|TempPA]]
+  * [[Temporal network: reactor and author|TempAA]]
   * [[Post-comment analysis|PA*AC]]
   * [[Post-reaction analysis|PA*AR]] 
 
