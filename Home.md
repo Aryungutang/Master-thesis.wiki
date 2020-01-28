@@ -1,7 +1,7 @@
 ## Preliminary data analysis 
-  * [[Post-comment analysis|PA*AC]]
-  * [[Post-reaction analysis|PA*AR]] 
-  * [[Combined network|C&R]] 
+  * [[Post-comment analysis|NetPC]]
+  * [[Post-reaction analysis|NetPR]] 
+  * [[Combined network|NetC&R]] 
 
 ## Community detection
   * [[Google Cloud Platform|ComputeEngine]]
