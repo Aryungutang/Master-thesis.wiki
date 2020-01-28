@@ -8,8 +8,8 @@
   * [[Strong components:Post-comment analysis|Comm]]
   * [[Strong components:Post-reaction analysis|React]] 
 
-## Dynamic data analysis 
-  * [[Data preparation|Dynamic_DataPrep]]
+## Temporal data analysis 
+  * [[Data preparation|Temp_DataPrep]]
   * [[Temporal network: post and author|PA in Python]]
   * [[Temporal network: reactor and author|AA in Python]]
   * [[Post-comment analysis|PA*AC]]
