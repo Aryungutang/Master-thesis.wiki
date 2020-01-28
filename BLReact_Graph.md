@@ -153,4 +153,71 @@ alluvial_wide( data = data2
 ```
 We got the picture 'Plot01'![Plot01](https://github.com/Daria-Maltseva/socpokh/blob/master/Rplot01.png)
 
+## Next code
+Then Marjan has sent us another code for R: 
+```
+library(blockmodeling)
+library(randomNames)
+library(igraph)
+library(network)
+library(rngtools)
+library(easyalluvial)
 
+getwd()
+
+n1 <-loadnetwork2("emo_new_79.net", useSparseMatrix = NULL, minN = 50) 
+clu1 <- loadvector("partition1_79.clu")
+
+n2 <-loadnetwork2("emo2_new_84.net", useSparseMatrix = NULL, minN = 50) 
+clu2 <- loadvector("partition2_84.clu")
+
+plot.mat(x = n1,
+         clu = clu1,
+         main = "a network", 
+         mar = rep(5, 4), 
+         print.val = TRUE, 
+         plot.legend = FALSE, 
+         title.line = 2.5, 
+         print.x.axis.val = FALSE, 
+         print.y.axis.val = TRUE)
+
+plot.mat(x = n2,
+         clu = clu2,
+         main = "a network", 
+         mar = rep(5, 4), 
+         print.val = TRUE, 
+         plot.legend = FALSE, 
+         title.line = 2.5, 
+         print.x.axis.val = FALSE, 
+         print.y.axis.val = TRUE)
+
+
+TP1 <- data.frame("ids" = rownames(n1), "cluster" = clu1)
+TP2 <- data.frame("ids" = rownames(n2), "cluster" = clu2)
+
+mergedData <- merge(TP1, TP2, by ="ids", all = TRUE)
+
+# commrcial
+# http://ibmi.mf.uni-lj.si/mz/2018/no-1/Cugmas2018.pdf
+library(mri)
+
+MARI(U = mergedData[,2], V = mergedData[,3])
+
+MAW1(U = mergedData[,2], V = mergedData[,3])
+MAW2(U = mergedData[,2], V = mergedData[,3])
+
+completeOnlyData <- na.omit(mergedData)
+MARI(U = completeOnlyData[,2], V = completeOnlyData[,3])
+MAW1(U = completeOnlyData[,2], V = completeOnlyData[,3])
+MAW2(U = completeOnlyData[,2], V = completeOnlyData[,3])
+# Your clusters are extremely unstable: there is a lot of splitting 
+# and merging of clusters; the instality is high even if you not taking 
+# into account the incomers and outgoers.
+#
+
+alluvial_wide(data = mergedData[,c(2:3)], NA_label = "not present")
+```
+
+### Some comments from Marjan:
+
+`I tested my function for calculating corrected ED and it works fine. This mean that  you got different results because you cutted the tree differently. However, I think that your results and approach are OK. You could also try to use blockmodeling for valued networks, but I do not know if you would get more valid results. The stability of your obtained clusters is low which is an indicator that a lot is happening on FB. However, it can also be a consequence of the way how you reduced the network and how you selected the number of clusters. The stability measures' values could be higher if you would chose a lower number of clusters, but (I think) that not significantly. You can try.`
