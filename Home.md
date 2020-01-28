@@ -6,6 +6,7 @@
 
 ## Preliminary data analysis 
   * [[Author-author based on comments analysis|NetAA_comm]]
+  * [[Author-author based on likes analysis|NetAA_likes]]
 
 ## Community detection
   * [[Google Cloud Platform|ComputeEngine]]
