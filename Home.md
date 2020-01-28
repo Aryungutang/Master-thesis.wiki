@@ -17,7 +17,7 @@
 
 ## Blockmodeling
 * [[Reducing network|1 st period reducing]]
-* [[Reaction network 4 periods |Indirect blockmodeling in Pajek]]
+* [[Reaction network 4 periods |BlockReact]]
 * [[Topic- Author network 4 periods |Indirect blockmodeling in Pajek]]
 
 
