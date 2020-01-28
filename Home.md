@@ -4,9 +4,9 @@
   * [[Combined network|C&R]] 
 
 ## Community detection
-  * [[Google Cloud Platform|Compute Engine]]
-  * [[Strong components:Post-comment analysis|Comm]]
-  * [[Strong components:Post-reaction analysis|React]] 
+  * [[Google Cloud Platform|ComputeEngine]]
+  * [[Strong components:Post-comment analysis|Strong_Comm]]
+  * [[Strong components:Post-reaction analysis|Strong_React]] 
 
 ## Temporal data analysis 
   * [[Data preparation|Temp_DataPrep]]
@@ -21,6 +21,6 @@
 * [[Topic-Author network |BlockTA]]
 
 ## Text network analysis 
-  * [[Preparation|Programms]]
-  * [[Codes for text analysis in python|Python]]
-  * [[Steps for text analysis in python|Pajek]] 
+  * [[Preparation|TA_Programms]]
+  * [[Codes for text analysis in python|TA_Python]]
+  * [[Steps for text analysis in python|TA_Pajek]] 
