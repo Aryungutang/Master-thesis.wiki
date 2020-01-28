@@ -1,3 +1,9 @@
+# Reactions (=Likes)     
+
+Posts-Authors: 12 855 posts and comments which got likes and their 818 authors    
+Posts-Actors: 12 855 posts and comments which got likes and 1484 acthors that gave likes    
+We replaced "posts" to "authors" and got 1-mode network **[AA_like]** consisted of 1539 nodes (authors and actors)    
+
 # AA_like 
 Info on network - multiple lines:
 ```
