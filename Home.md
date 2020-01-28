@@ -5,8 +5,8 @@
 
 ## Community detection
   * [[Google Cloud Platform|ComputeEngine]]
-  * [[Strong components:Post-comment analysis|Strong_Comm]]
-  * [[Strong components:Post-reaction analysis|Strong_React]] 
+  * [[Strong components: Post-comment analysis|PC_strong]]
+  * [[Strong components: Post-reaction analysis|PR_strong]] 
 
 ## Temporal data analysis 
   * [[Data preparation|Temp_DataPrep]]
