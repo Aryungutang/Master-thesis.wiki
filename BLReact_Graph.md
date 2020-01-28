@@ -1,4 +1,4 @@
-# Comments from blockmodeling
+# Visualization of clusters obtained by blockmodeling
 
 We constructed 4 networks (on likes) for 4 time periods. Then we used Pajek for reduction (based on PS-cores) and got 4 networks with the sizes T1 = 79, T2 = 84, T3 = 87, T4 = 88 nodes. We also got partitions (.clu) for these networs, saved as separate files.    
 Then we tried to use the code that Marjan send us:
