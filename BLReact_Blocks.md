@@ -1,5 +1,5 @@
 # Blockmodeling steps in Pajek
-We have networks for 4 periods, and each network is large (from ~700 to ~1000 nodes). Vlado proposed to make network on reduced networks. 
+We have networks for 4 periods, and each network is large (from ~700 to ~1000 nodes). Vlado proposed to make network on reduced networks. Here we already had reduced networks.  
 
 ### Delete loops and multiple lines
 ```
