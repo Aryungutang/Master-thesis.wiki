@@ -1,9 +1,11 @@
-## Preliminary data analysis 
+## Networks construction
   * [[Post-comment analysis|NetPC]]
   * [[Post-reaction analysis|NetPR]] 
-  * [[Author-author based on comments analysis|NetAA_comm]]
   * [[Author-topic analysis|NetAT]]
   * [[Combined network|NetC&R]] 
+
+## Preliminary data analysis 
+  * [[Author-author based on comments analysis|NetAA_comm]]
 
 ## Community detection
   * [[Google Cloud Platform|ComputeEngine]]
