@@ -111,12 +111,12 @@ plot.mat(x = n1,
          print.x.axis.val = FALSE, 
          print.y.axis.val = TRUE)
 ```
-Matrix01![Matrix01](https://github.com/Daria-Maltseva/socpokh/blob/master/Matrix01.jpeg)
+Matrix01![Matrix01](https://github.com/Aryungutang/Master-thesis/blob/master/Matrix01.jpeg)
 But this is not what we really need. We need to somehow attach the information on clusters to our networks. But we did not manage to do it. 
 We tried to use the links that Marjan gave us. 
 
 Picture from Marjan 
-![Marjan](https://github.com/Daria-Maltseva/socpokh/blob/master/photo_2019-12-12_14-06-43.jpg)
+![Marjan](https://github.com/Aryungutang/Master-thesis/blob/master/photo_2019-12-12_14-06-43.jpg)
 
 ## Package 'bipartite' - 'plotweb'
 The pakcage that Marjan used in his visualizations.    
@@ -151,7 +151,7 @@ alluvial_wide( data = data2
                , bin_labels = c("1", "2", "3", "4") #names of the groups 
                , fill_by = 'values' )
 ```
-We got the picture 'Plot01'![Plot01](https://github.com/Daria-Maltseva/socpokh/blob/master/Rplot01.png)
+We got the picture 'Plot01'![Plot01](https://github.com/Aryungutang/Master-thesis/blob/master/Rplot01.png)
 
 ## Next code
 Then Marjan has sent us another code for R: 
