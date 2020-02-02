@@ -263,7 +263,7 @@ mergedData2 <- merge(mergedData1, TP4, by ="ids", all = TRUE)
 
 alluvial_wide(data = mergedData2[,c(2:5)], NA_label = "not present")
 ```
-The resulting picture: 
+The resulting [picture](https://github.com/Aryungutang/Master-thesis/blob/master/plot_zoom_png) 
 
 
 
