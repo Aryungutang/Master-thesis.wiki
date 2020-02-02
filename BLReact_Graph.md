@@ -221,3 +221,49 @@ alluvial_wide(data = mergedData[,c(2:3)], NA_label = "not present")
 ### Some comments from Marjan:
 
 `I tested my function for calculating corrected ED and it works fine. This mean that  you got different results because you cutted the tree differently. However, I think that your results and approach are OK. You could also try to use blockmodeling for valued networks, but I do not know if you would get more valid results. The stability of your obtained clusters is low which is an indicator that a lot is happening on FB. However, it can also be a consequence of the way how you reduced the network and how you selected the number of clusters. The stability measures' values could be higher if you would chose a lower number of clusters, but (I think) that not significantly. You can try.`
+
+## Plot for 4 periods 
+Added the following to the code `analysis.r`: 
+```
+n3 <-loadnetwork2("emo3_new_87.net", useSparseMatrix = NULL, minN = 50) 
+clu3 <- loadvector("partition3_87.clu")
+
+n4 <-loadnetwork2("emo4_new_88.net", useSparseMatrix = NULL, minN = 50) 
+clu4 <- loadvector("partition4_88.clu")
+
+plot.mat(x = n3,
+         clu = clu3,
+         main = "Network 3", 
+         mar = rep(5, 4), 
+         print.val = TRUE, 
+         plot.legend = FALSE, 
+         title.line = 2.5, 
+         print.x.axis.val = FALSE, 
+         print.y.axis.val = TRUE)
+
+plot.mat(x = n4,
+         clu = clu4,
+         main = "Network 4", 
+         mar = rep(5, 4), 
+         print.val = TRUE, 
+         plot.legend = FALSE, 
+         title.line = 2.5, 
+         print.x.axis.val = FALSE, 
+         print.y.axis.val = TRUE)
+
+TP3 <- data.frame("ids" = rownames(n3), "cluster" = clu3)
+TP4 <- data.frame("ids" = rownames(n4), "cluster" = clu4)
+
+mergedData <- merge(TP1, TP2, TP3, TP4, by ="ids", all = TRUE)
+## did not work 
+
+mergedData <- merge(TP1, TP2, by ="ids", all = TRUE)
+mergedData1 <- merge(mergedData, TP3, by ="ids", all = TRUE)
+mergedData2 <- merge(mergedData1, TP4, by ="ids", all = TRUE)
+
+alluvial_wide(data = mergedData2[,c(2:5)], NA_label = "not present")
+```
+The resulting picture: 
+
+
+
