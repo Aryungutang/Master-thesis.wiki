@@ -265,5 +265,33 @@ alluvial_wide(data = mergedData2[,c(2:5)], NA_label = "not present")
 ```
 The resulting picture ![picture](https://github.com/Aryungutang/Master-thesis/blob/master/plot_zoom_png) 
 
+Better visualization: 
+```
+colnames(TP1)
+names(TP1)[names(TP1) == "cluster"] <- "T1"
 
+colnames(TP2)
+names(TP2)[names(TP2) == "cluster"] <- "T2"
+
+colnames(TP3)
+names(TP3)[names(TP3) == "cluster"] <- "T3"
+
+colnames(TP4)
+names(TP4)[names(TP4) == "cluster"] <- "T4"
+
+mergedData <- merge(TP1, TP2, by ="ids", all = TRUE)
+mergedData1 <- merge(mergedData, TP3, by ="ids", all = TRUE)
+mergedData2 <- merge(mergedData1, TP4, by ="ids", all = TRUE)
+
+alluvial_wide( data = mergedData2[,c(2:5)]
+               , NA_label = "not present"
+               ,id = NULL
+               #, max_variables = 4
+               #, bins = 4, #number of groups 
+               #, order_levels = c('3', '1', '4', '2') #ordering from bottom 
+               , bin_labels = c("1", "2", "3", "4", "5") #names of the groups 
+               , fill_by = 'values' 
+)
+```
+![](https://github.com/Aryungutang/Master-thesis/blob/master/plot_zoom_png2)
 
