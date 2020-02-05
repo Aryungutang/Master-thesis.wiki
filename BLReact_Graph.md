@@ -295,3 +295,123 @@ alluvial_wide( data = mergedData2[,c(2:5)]
 ```
 ![](https://github.com/Aryungutang/Master-thesis/blob/master/plot_zoom_png2)
 
+## Smaller number of clusters
+We decied to look what will happen when we have smaller number of clusters. We made new partitions with 2 clusters for TP1 - TP3, and 3 clusters for TP4 (because there were only 2 people in the "real" core).      
+We used the following code:       
+```
+n1 <-loadnetwork2("emo_new_79.net", useSparseMatrix = NULL, minN = 50) 
+clu1 <- loadvector("partition1_79_2.clu")
+
+n2 <-loadnetwork2("emo2_new_84.net", useSparseMatrix = NULL, minN = 50) 
+clu2 <- loadvector("partition2_84_2.clu")
+
+n3 <-loadnetwork2("emo3_new_87.net", useSparseMatrix = NULL, minN = 50) 
+clu3 <- loadvector("partition3_87_2.clu")
+
+n4 <-loadnetwork2("emo4_new_88.net", useSparseMatrix = NULL, minN = 50) 
+clu4 <- loadvector("partition4_88_3.clu")
+
+plot.mat(x = n1,
+         clu = clu1,
+         main = "a network", 
+         mar = rep(5, 4), 
+         print.val = TRUE, 
+         plot.legend = FALSE, 
+         title.line = 2.5, 
+         print.x.axis.val = FALSE, 
+         print.y.axis.val = TRUE)
+
+plot.mat(x = n2,
+         clu = clu2,
+         main = "a network", 
+         mar = rep(5, 4), 
+         print.val = TRUE, 
+         plot.legend = FALSE, 
+         title.line = 2.5, 
+         print.x.axis.val = FALSE, 
+         print.y.axis.val = TRUE)
+
+plot.mat(x = n3,
+         clu = clu3,
+         main = "Network 3", 
+         mar = rep(5, 4), 
+         print.val = TRUE, 
+         plot.legend = FALSE, 
+         title.line = 2.5, 
+         print.x.axis.val = FALSE, 
+         print.y.axis.val = TRUE)
+
+plot.mat(x = n4,
+         clu = clu4,
+         main = "Network 4", 
+         mar = rep(5, 4), 
+         print.val = TRUE, 
+         plot.legend = FALSE, 
+         title.line = 2.5, 
+         print.x.axis.val = FALSE, 
+         print.y.axis.val = TRUE)
+
+TP1 <- data.frame("ids" = rownames(n1), "cluster" = clu1)
+TP2 <- data.frame("ids" = rownames(n2), "cluster" = clu2)
+TP3 <- data.frame("ids" = rownames(n3), "cluster" = clu3)
+TP4 <- data.frame("ids" = rownames(n4), "cluster" = clu4)
+
+colnames(TP1)
+names(TP1)[names(TP1) == "cluster"] <- "T1"
+
+colnames(TP2)
+names(TP2)[names(TP2) == "cluster"] <- "T2"
+
+colnames(TP3)
+names(TP3)[names(TP3) == "cluster"] <- "T3"
+
+colnames(TP4)
+names(TP4)[names(TP4) == "cluster"] <- "T4"
+
+mergedData <- merge(TP1, TP2, by ="ids", all = TRUE)
+mergedData1 <- merge(mergedData, TP3, by ="ids", all = TRUE)
+mergedData2 <- merge(mergedData1, TP4, by ="ids", all = TRUE)
+
+MARI(U = mergedData2[,2], V = mergedData2[,3])
+
+MAW1(U = mergedData2[,2], V = mergedData2[,3])
+MAW2(U = mergedData2[,2], V = mergedData2[,3])
+
+completeOnlyData2 <- na.omit(mergedData2)
+MARI(U = completeOnlyData2[,2], V = completeOnlyData2[,3])
+MAW1(U = completeOnlyData2[,2], V = completeOnlyData2[,3])
+MAW2(U = completeOnlyData2[,2], V = completeOnlyData2[,3])
+```
+The indices are: 
+```
+> MARI(U = mergedData2[,2], V = mergedData2[,3])
+[1] 0.01680306
+> MAW1(U = mergedData2[,2], V = mergedData2[,3])
+[1] 0.01695166
+> MAW2(U = mergedData2[,2], V = mergedData2[,3])
+[1] 0.01718737
+> completeOnlyData2 <- na.omit(mergedData2)
+> MARI(U = completeOnlyData2[,2], V = completeOnlyData2[,3])
+[1] 0.3047541
+> MAW1(U = completeOnlyData2[,2], V = completeOnlyData2[,3])
+[1] 0.2794555
+> MAW2(U = completeOnlyData2[,2], V = completeOnlyData2[,3])
+[1] 0.3319466
+```
+Looks like now they are better.   
+We produce the picture with the code: 
+```
+alluvial_wide( data = mergedData2[,c(2:5)]
+               , NA_label = "NA"
+               ,id = NULL
+               #, max_variables = 4
+               , bins = 3, #number of groups 
+               #, order_levels = c('3', '1', '4', '2') #ordering from bottom 
+               , bin_labels = c("1", "2", "3") #names of the groups 
+               , fill_by = 'all_flows' 
+)
+```
+Looks like everything is correct. But on the picture, we have our clusters 1 and 2 "merged" - they are not separate. 
+
+
+
