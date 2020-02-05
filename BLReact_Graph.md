@@ -411,7 +411,7 @@ alluvial_wide( data = mergedData2[,c(2:5)]
                , fill_by = 'all_flows' 
 )
 ```
-Looks like everything is correct. But on the picture, we have our clusters 1 and 2 "merged" - they are not separate. 
-
-
+Looks like everything is correct, according to the code. But on the picture, we have our clusters 1 and 2 "merged" - they are not separate. Even though fot TP4 we have 3 clusters, as it should be. 
+![Plot](https://github.com/Aryungutang/Master-thesis/blob/master/Rplot02.png)
+Why? 
 
