@@ -477,6 +477,8 @@ Warning message:
 > MAW2(U = completeOnlyData[,2], V = completeOnlyData[,3])
 [1] 0.33641
 ```
+![Picture 1.1.](https://github.com/Aryungutang/Master-thesis/blob/master/Rplot1.png)
+![Picture 1.2.](https://github.com/Aryungutang/Master-thesis/blob/master/Rplot2_all%20flows.png)
 
 ### The code (2, where Partition 4 has 2 clusters) 
 ```
