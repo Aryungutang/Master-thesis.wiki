@@ -413,5 +413,106 @@ alluvial_wide( data = mergedData2[,c(2:5)]
 ```
 Looks like everything is correct, according to the code. But on the picture, we have our clusters 1 and 2 "merged" - they are not separate. Even though fot TP4 we have 3 clusters, as it should be. 
 ![Plot](https://github.com/Aryungutang/Master-thesis/blob/master/Rplot02.png)
-Why? 
 
+Marjan helped us:
+```
+# You do not have to rename columns in seperate lines, because you can do this when defining a data frame.
+# You have to tell the alluvial_wide that the values (NA, 1, 2) are not numerical but factors.
+# You can do this by as.factor() function.
+```
+### The code (1, where Partition 4 has 3 clusters) 
+```
+setwd("C:/Mail.Ru Cloud/ANR HSE/Students/+ Арюна Раднаева/blockmodels/Nets 4 periods")
+getwd()
+
+library(blockmodeling)
+library(randomNames)
+library(igraph)
+library(network)
+library(rngtools)
+library(easyalluvial)
+
+n1 <-loadnetwork2("emo_new_79.net", useSparseMatrix = NULL, minN = 50) 
+clu1 <- loadvector("partition1_79_2.clu")
+n2 <-loadnetwork2("emo2_new_84.net", useSparseMatrix = NULL, minN = 50) 
+clu2 <- loadvector("partition2_84_r.clu")
+n3 <-loadnetwork2("emo3_new_87.net", useSparseMatrix = NULL, minN = 50) 
+clu3 <- loadvector("partition3_87_r.clu")
+n4 <-loadnetwork2("emo4_new_88.net", useSparseMatrix = NULL, minN = 50) 
+clu4 <- loadvector("partition4_88_3_r.clu")
+
+TP1 <- data.frame("ids" = rownames(n1), "T1" = as.factor(clu1))
+TP2 <- data.frame("ids" = rownames(n2), "T2" = as.factor(clu2))
+TP3 <- data.frame("ids" = rownames(n3), "T3" = as.factor(clu3))
+TP4 <- data.frame("ids" = rownames(n4), "T4" = as.factor(clu4))
+
+mergedData <- merge(TP1, TP2, by ="ids", all = TRUE)
+mergedData1 <- merge(mergedData, TP3, by ="ids", all = TRUE)
+mergedData2 <- merge(mergedData1, TP4, by ="ids", all = TRUE)
+
+head(mergedData2)
+
+alluvial_wide( data = mergedData2[,c(2:5)], 
+               NA_label = "NA",
+               id = NULL, 
+               fill_by = 'all_flows'
+)
+```
+The indices are: 
+```
+> library(mri)
+Warning message:
+пакет ‘mri’ был собран под R версии 3.5.2 
+> MARI(U = mergedData2[,2], V = mergedData2[,3])
+[1] 0.01675569
+> MAW1(U = mergedData2[,2], V = mergedData2[,3])
+[1] 0.01661856
+> MAW2(U = mergedData2[,2], V = mergedData2[,3])
+[1] 0.01687041
+> completeOnlyData <- na.omit(mergedData2)
+> MARI(U = completeOnlyData[,2], V = completeOnlyData[,3])
+[1] 0.3107821
+> MAW1(U = completeOnlyData[,2], V = completeOnlyData[,3])
+[1] 0.281517
+> MAW2(U = completeOnlyData[,2], V = completeOnlyData[,3])
+[1] 0.33641
+```
+
+### The code (2, where Partition 4 has 2 clusters) 
+```
+n4 <-loadnetwork2("emo4_new_88.net", useSparseMatrix = NULL, minN = 50) 
+clu41 <- loadvector("partition4_88_2_r.clu")
+
+TP10 <- data.frame("ids" = rownames(n1), "T1" = as.factor(clu1))
+TP20 <- data.frame("ids" = rownames(n2), "T2" = as.factor(clu2))
+TP30 <- data.frame("ids" = rownames(n3), "T3" = as.factor(clu3))
+TP40 <- data.frame("ids" = rownames(n4), "T4" = as.factor(clu41))
+
+mergedData0 <- merge(TP10, TP20, by ="ids", all = TRUE)
+mergedData10 <- merge(mergedData0, TP30, by ="ids", all = TRUE)
+mergedData20 <- merge(mergedData10, TP40, by ="ids", all = TRUE)
+
+head(mergedData20)
+
+alluvial_wide( data = mergedData20[,c(2:5)], 
+               NA_label = "NA",
+               id = NULL,
+               fill_by = 'all_flows'
+)
+```
+The indices are: 
+```
+> MARI(U = mergedData20[,2], V = mergedData20[,3])
+[1] 0.01720355
+> MAW1(U = mergedData20[,2], V = mergedData20[,3])
+[1] 0.01676295
+> MAW2(U = mergedData20[,2], V = mergedData20[,3])
+[1] 0.01653354
+> completeOnlyData1 <- na.omit(mergedData20)
+> MARI(U = completeOnlyData1[,2], V = completeOnlyData1[,3])
+[1] 0.3049281
+> MAW1(U = completeOnlyData1[,2], V = completeOnlyData1[,3])
+[1] 0.2842353
+> MAW2(U = completeOnlyData1[,2], V = completeOnlyData1[,3])
+[1] 0.3344325
+```
