@@ -519,4 +519,4 @@ The indices are:
 [1] 0.3344325
 ```
 ![Picture 2.1](https://github.com/Aryungutang/Master-thesis/blob/master/Rplot2.png)
-![Picture 2.2.](https://github.com/Aryungutang/Master-thesis/blob/master/Rplot2_all%20flows.png)
+![Picture 2.2.](https://github.com/Aryungutang/Master-thesis/blob/master/Rplot2%2B.png)
