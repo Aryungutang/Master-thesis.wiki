@@ -516,3 +516,5 @@ The indices are:
 > MAW2(U = completeOnlyData1[,2], V = completeOnlyData1[,3])
 [1] 0.3344325
 ```
+![Picture 2.1](https://github.com/Aryungutang/Master-thesis/blob/master/Rplot2.png)
+![Picture 2.2.](https://github.com/Aryungutang/Master-thesis/blob/master/Rplot2_all%20flows.png)
