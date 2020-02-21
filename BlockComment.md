@@ -23,7 +23,7 @@ Transform - line values - add constant (1)
 ```
 Then we got different values, looked at them and recoded
 ```
-Transform - .. - line values - recode [1 2 3]
+Transform - .. - line values - recode [0 1 2]
 ```
 
 ### Count dissimilarity
