@@ -23,8 +23,10 @@ Transform - line values - add constant (1)
 ```
 Then we got different values, looked at them and recoded
 ```
-Transform - .. - line values - recode [0 1 2] (in the 3rd period [4 7 11] 
+Transform - .. - line values - recode [0 1 2]*
 ```
+in the 3rd period [4 7 11] 
+in the 4th period [0 3 6 9] 
 
 ### Count dissimilarity
 ```
